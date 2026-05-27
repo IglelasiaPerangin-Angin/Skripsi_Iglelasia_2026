@@ -12,7 +12,7 @@
     {{-- ── Listening: audio player ─────────────────────────────────────────── --}}
     @if($question->hasAudio())
         <div class="mb-4"
-             x-data="audioPlayer('{{ Storage::disk('public')->url($question->audio_path) }}')">
+             x-data="audioPlayer('{{ asset('storage/' . $question->audio_path) }}')">
 
             {{-- Error fallback --}}
             <div x-show="audioError"
@@ -76,7 +76,7 @@
     @if($question->hasImage())
         <div class="mb-6 pl-10">
             <div class="relative w-full max-w-sm rounded-xl overflow-hidden border border-gray-200 bg-gray-50 flex items-center justify-center">
-                <img src="{{ Storage::disk('public')->url($question->image_path) }}"
+                <img src="{{ asset('storage/' . $question->image_path) }}"
                      alt="Question Image"
                      class="w-full h-auto max-h-64 object-contain"
                      loading="lazy">

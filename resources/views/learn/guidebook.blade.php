@@ -82,7 +82,7 @@
                                                     </div>
 
                                                      @if($item->audio_path)
-                                                        <div x-data="audioPlayer('{{ Storage::disk('public')->url($item->audio_path) }}')">
+                                                        <div x-data="audioPlayer('{{ asset('storage/' . $item->audio_path) }}')">
                                                             {{-- Error fallback --}}
                                                             <span x-show="audioError"
                                                                   class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs text-red-600 bg-red-50 border border-red-200">

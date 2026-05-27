@@ -29,7 +29,7 @@
                 </div>
                 <div>
                     <div class="text-blue-200 text-xs font-bold tracking-wider uppercase mb-1">Langkah 2 dari 4</div>
-                    <h1 class="text-xl font-bold">Buku Panduan</h1>
+                    <h1 class="text-xl font-bold">Pembahasan</h1>
                     <p class="text-blue-100 text-sm">
                         {{ $level?->name ?? 'Materi Pembelajaran' }}
                     </p>
@@ -96,7 +96,7 @@
                                             {{-- Audio player button --}}
                                             @if($item->audio_path)
                                                 <div class="flex-shrink-0"
-                                                     x-data="audioPlayer('{{ Storage::disk('public')->url($item->audio_path) }}')">
+                                                     x-data="audioPlayer('{{ asset('storage/' . $item->audio_path) }}')">
                                                     {{-- Error fallback --}}
                                                     <span x-show="audioError"
                                                           class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs text-red-600 bg-red-50 border border-red-200">
