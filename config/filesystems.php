@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Controller;
+
 return [
 
     /*
@@ -41,7 +43,16 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => rtrim(env('APP_URL'), '/').'/storage',
+            'url' => env('APP_URL') . '/storage',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
+        'private' => [
+            'driver' => 'local',
+            'root' => storage_path('app'),
+            'url' => env('APP_URL') . '/storage',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,
@@ -58,6 +69,22 @@ return [
             'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
             'throw' => false,
             'report' => false,
+        ],
+
+        'gamefiles' => [
+            'driver' => 'local',
+            'root' => public_path('gamefiles'),
+            'url' => env('APP_URL') . '/gamefiles',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
+
+        'dae' => [
+            'driver' => 'local',
+            'root' => public_path('images'),
+            'url' => env('APP_URL') . '/images',
+            'visibility' => 'public',
+            'throw' => false,
         ],
 
     ],
